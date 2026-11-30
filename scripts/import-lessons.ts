@@ -1,8 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { z } from "zod";
-import { supabaseAdmin } from "./lib/supabase-admin";
 import { toRow } from "@/lib/notebook/to-row";
 import { notebookExportSchema } from "@/lib/notebook/notebook-schema";
+import { supabaseAdmin } from "@/lib/supabase/supabase-admin";
 
 async function main() {
   const filePath = process.argv[2];

@@ -1,4 +1,4 @@
-import { supabaseAdmin } from "./lib/supabase-admin";
+import { supabaseAdmin } from "@/lib/supabase/supabase-admin";
 
 async function main() {
   const { count, error } = await supabaseAdmin
