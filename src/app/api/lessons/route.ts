@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { parseSubjectParam } from "@/lib/utils/parse-subject-param";
+import { parseSubjectQuery } from "@/lib/utils/parse-subject-query";
 
 export async function GET(request: NextRequest) {
   const supabase = await createClient();
@@ -15,45 +15,31 @@ export async function GET(request: NextRequest) {
 
   const subject = request.nextUrl.searchParams.getAll("subject");
 
-  if (subject.length > 1) {
+  const pathsResponse = await supabase.from("paths").select("subject");
+
+  if (pathsResponse.error) {
     return NextResponse.json(
-      { error: "Specifica una sola materia" },
-      { status: 400 },
+      { error: "Internal server error" },
+      { status: 500 },
     );
   }
 
-  let subjectFilter: string | null = null;
+  const allowList = pathsResponse.data.map((path) => path.subject);
 
-  if (subject.length === 1) {
-    const pathsResponse = await supabase.from("paths").select("subject");
+  const parsedSubject = parseSubjectQuery(subject, allowList);
 
-    if (pathsResponse.error) {
-      return NextResponse.json(
-        { error: "Internal server error" },
-        { status: 500 },
-      );
-    }
-
-    const allowList = pathsResponse.data.map((path) => path.subject);
-
-    const parsedSubjectParam = parseSubjectParam(subject[0], allowList);
-
-    if (parsedSubjectParam === null) {
-      return NextResponse.json(
-        { error: "Materia non valida" },
-        { status: 400 },
-      );
-    }
-
-    subjectFilter = parsedSubjectParam;
+  if (!parsedSubject.ok) {
+    return NextResponse.json({ error: parsedSubject.error }, { status: 400 });
   }
+
+  const subjectFilter = parsedSubject.subject;
 
   let query = supabase
     .from("lessons")
     .select("id, date, subject, step, title")
     .order("date", { ascending: false });
 
-  if (subjectFilter) {
+  if (subjectFilter !== null) {
     query = query.eq("subject", subjectFilter);
   }
 
