@@ -52,7 +52,7 @@ describe("GET /api/lessons", () => {
     expect(await response.json()).toEqual({ error: "Non autenticata" });
   });
 
-  it("returns 200 and just the lesson of fiisca when the user is logged and the query param is fisica", async () => {
+  it("returns 200 and just the lesson of fisica when the user is logged and the query param is fisica", async () => {
     const { eq } = mockSupabase();
     const response = await GET(request("?subject=fisica"));
 
@@ -61,7 +61,7 @@ describe("GET /api/lessons", () => {
     expect(eq).toHaveBeenCalledWith("subject", "fisica");
   });
 
-  it("returns 200 and all the list of lesson when the user is logged and the query param is []", async () => {
+  it("returns 200 and all the list of lesson when the user is logged and there is no query param", async () => {
     const { eq } = mockSupabase();
     const response = await GET(request(""));
 
@@ -71,7 +71,6 @@ describe("GET /api/lessons", () => {
   });
 
   it("returns 400 and error materia non valida when the query params is arte", async () => {
-    mockSupabase({ loggedIn: true });
     const response = await GET(request("?subject=arte"));
 
     expect(response.status).toBe(400);
