@@ -1,31 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { z } from "zod";
 import { supabaseAdmin } from "./lib/supabase-admin";
-import {
-  notebookExportSchema,
-  type NotebookLesson,
-} from "./lib/notebook-schema";
-
-// Traduce una lezione del quaderno in una riga della tabella lessons
-function toRow(lesson: NotebookLesson, userId: string) {
-  return {
-    user_id: userId,
-    slug: lesson.id,
-    date: lesson.data,
-    subject: lesson.materia,
-    subject_label: lesson.materia_nome,
-    step: lesson.tappa,
-    type: lesson.tipo,
-    title: lesson.titolo,
-    main_idea: lesson.idea_principale ?? null,
-    body: lesson.testo,
-    kid_version: lesson.bambino?.trim() || null,
-    fun_facts: lesson.curiosita,
-    next_step: lesson.prossima_tappa ?? null,
-    note: lesson.nota ?? null,
-    deep_dive: lesson.approfondimento ?? null,
-  };
-}
+import { toRow } from "@/lib/notebook/to-row";
+import { notebookExportSchema } from "@/lib/notebook/notebook-schema";
 
 async function main() {
   const filePath = process.argv[2];
