@@ -108,7 +108,7 @@ describe("POST /api/lessons/import", () => {
     expect(upsert).not.toHaveBeenCalled();
   });
 
-  it("returns 500 when the upsert is not working ", async () => {
+  it("returns 500 when the upsert fails", async () => {
     mockUpsert({ data: null, error: { message: "boom" } });
 
     const response = await POST(request());

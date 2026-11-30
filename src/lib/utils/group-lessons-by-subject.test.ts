@@ -124,7 +124,7 @@ describe("groupLessonsBySubject", () => {
       },
     },
   ])(
-    "return $expected when the groups lessons when $name",
+    "returns $expected when the lessons are $name",
     ({ lessons, expected }) => {
       expect(groupLessonsBySubject(lessons)).toEqual(expected);
     },
