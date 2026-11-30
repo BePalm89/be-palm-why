@@ -1,3 +1,5 @@
+import { parseSubjectParam } from "./parse-subject-param";
+
 export const parseSubjectQuery = (
   queryParam: string[],
   allowedList: string[],
@@ -5,12 +7,14 @@ export const parseSubjectQuery = (
   if (queryParam.length === 0) return { ok: true, subject: null };
 
   if (queryParam.length === 1) {
-    const normalizedQuery = queryParam[0].toLowerCase().trim();
+    const parsedSubject = parseSubjectParam(queryParam[0], allowedList);
 
-    return { ok: true, subject: normalizedQuery };
+    if (parsedSubject === null) {
+      return { ok: false, error: "Materia non valida" };
+    }
+
+    return { ok: true, subject: parsedSubject };
   }
 
-  if (queryParam.length > 1) {
-    return { ok: false, error: "Specifica una sola materia" };
-  }
+  return { ok: false, error: "Specifica una sola materia" };
 };
