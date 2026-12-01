@@ -10,7 +10,7 @@ export type LessonDoneButtonProps = {
 };
 
 const base =
-  "flex min-h-14 w-full cursor-pointer items-center justify-center gap-2.5 rounded-2xl text-[17px] font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60";
+  "flex min-h-14 w-full cursor-pointer items-center justify-center gap-2.5 rounded-2xl text-[17px] font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent aria-disabled:cursor-not-allowed aria-disabled:opacity-60";
 
 export default function LessonDoneButton({
   lessonId,
@@ -24,6 +24,7 @@ export default function LessonDoneButton({
     : "bg-ink text-white";
 
   const handleClick = () => {
+    if (isPending) return;
     setError(null);
     startTransition(async () => {
       const result = await setLessonDone(lessonId, !isDone);
@@ -38,7 +39,7 @@ export default function LessonDoneButton({
       <button
         className={`${base} ${variant}`}
         onClick={handleClick}
-        disabled={isPending}
+        aria-disabled={isPending}
       >
         {isDone ? (
           <RotateCcw size={22} aria-hidden="true" />

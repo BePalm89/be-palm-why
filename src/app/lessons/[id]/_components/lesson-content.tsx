@@ -40,7 +40,6 @@ export default function LessonContent({
                 {label}
               </span>
             )}
-
             {isDone && (
               <span className="inline-flex items-center gap-1.25 rounded-full bg-done-bg px-2.5 py-1.25 text-[13px] font-bold text-done-text">
                 <Check size={14} strokeWidth={3} aria-hidden="true" />
