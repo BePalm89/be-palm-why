@@ -6,12 +6,14 @@ import LessonContent, { type LessonContentProps } from "./lesson-content";
 afterEach(cleanup);
 
 const baseProps: LessonContentProps = {
+  id: "id1",
   title: "L'italia dalla neutralità all'intervento",
   subject: "Storia contemporanea",
   step: 3,
   mainIdea: "L'Italia entrò in guerra per decisione di una minoranza",
   body: "Questa è un testo **importante**.",
   kidVersion: "la storia spiegata a Luca",
+  isDone: false,
 };
 
 describe("LessonContent", () => {
