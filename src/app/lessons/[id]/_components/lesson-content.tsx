@@ -2,6 +2,7 @@ import { badgeLabel } from "@/lib/utils/badge-label";
 import LabeledBox from "./labeled-box";
 import Markdown from "react-markdown";
 import LessonDoneButton from "./lesson-done-button";
+import { Check } from "lucide-react";
 
 export type LessonContentProps = {
   id: string;
@@ -29,14 +30,23 @@ export default function LessonContent({
   return (
     <>
       <article className="flex flex-col gap-4 px-6 pt-2 pb-4">
-        {label && (
+        {(label || isDone) && (
           <div className="flex items-center gap-2">
-            <span
-              data-testid="lesson-badge"
-              className="self-start rounded-full bg-badge-bg px-2.5 py-1.25 text-[13px] font-bold text-badge-text"
-            >
-              {label}
-            </span>
+            {label && (
+              <span
+                data-testid="lesson-badge"
+                className="self-start rounded-full bg-badge-bg px-2.5 py-1.25 text-[13px] font-bold text-badge-text"
+              >
+                {label}
+              </span>
+            )}
+
+            {isDone && (
+              <span className="inline-flex items-center gap-1.25 rounded-full bg-done-bg px-2.5 py-1.25 text-[13px] font-bold text-done-text">
+                <Check size={14} strokeWidth={3} aria-hidden="true" />
+                Fatta
+              </span>
+            )}
           </div>
         )}
 
