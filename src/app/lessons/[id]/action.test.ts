@@ -46,6 +46,8 @@ describe("setLessonDone", () => {
   });
 
   it("should return an error if Supabase update fails", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+
     const { update, eq } = mockSupabase({
       error: { message: "Database error" },
     });
@@ -62,16 +64,19 @@ describe("setLessonDone", () => {
     expect(revalidatePath).not.toHaveBeenCalled();
   });
 
-  it("should update the lesson and revalidate the path", async () => {
-    const { update, eq } = mockSupabase();
+  it.each([true, false])(
+    "should set is_done to %s and revalidate the path",
+    async (done) => {
+      const { update, eq } = mockSupabase();
 
-    const result = await setLessonDone(VALID_ID, true);
+      const result = await setLessonDone(VALID_ID, done);
 
-    expect(update).toHaveBeenCalledWith({ is_done: true });
-    expect(eq).toHaveBeenCalledWith("id", VALID_ID);
+      expect(update).toHaveBeenCalledWith({ is_done: done });
+      expect(eq).toHaveBeenCalledWith("id", VALID_ID);
 
-    expect(revalidatePath).toHaveBeenCalledWith(`/lessons/${VALID_ID}`);
+      expect(revalidatePath).toHaveBeenCalledWith(`/lessons/${VALID_ID}`);
 
-    expect(result).toBeUndefined();
-  });
+      expect(result).toBeUndefined();
+    },
+  );
 });
