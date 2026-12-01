@@ -77,4 +77,10 @@ describe("toRow", () => {
 
     expect(result.deep_dive).toBe(null);
   });
+
+  it("does not set is_done, so a re-import never resets it (the app owns it)", () => {
+    const row = toRow(BASE_LESSON, "user-1");
+
+    expect(row).not.toHaveProperty("is_done");
+  });
 });
