@@ -32,7 +32,7 @@ const getLesson = async (id: string) => {
   const response = await supabase
     .from("lessons")
     .select(
-      "id, title, subject_label, main_idea, step, body, kid_version, is_done",
+      "id,title, subject_label, main_idea, step, body, kid_version,is_done",
     )
     .eq("id", id)
     .maybeSingle();

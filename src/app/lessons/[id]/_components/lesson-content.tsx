@@ -59,7 +59,7 @@ export default function LessonContent({
           </LabeledBox>
         )}
       </article>
-      <footer>
+      <footer className="border-line border-t px-5 pt-3.5 pb-7.5">
         <LessonDoneButton lessonId={id} isDone={isDone} />
       </footer>
     </>
