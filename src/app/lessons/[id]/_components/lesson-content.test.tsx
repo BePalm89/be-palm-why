@@ -6,12 +6,14 @@ import LessonContent, { type LessonContentProps } from "./lesson-content";
 afterEach(cleanup);
 
 const baseProps: LessonContentProps = {
+  id: "id1",
   title: "L'italia dalla neutralità all'intervento",
   subject: "Storia contemporanea",
   step: 3,
   mainIdea: "L'Italia entrò in guerra per decisione di una minoranza",
   body: "Questa è un testo **importante**.",
   kidVersion: "la storia spiegata a Luca",
+  isDone: false,
 };
 
 describe("LessonContent", () => {
@@ -21,6 +23,7 @@ describe("LessonContent", () => {
     expect(
       screen.getByText("Storia contemporanea · Tappa 3"),
     ).toBeInTheDocument();
+    expect(screen.queryByText("Fatta")).not.toBeInTheDocument();
   });
 
   it("hides the badge when subject and step are null", () => {
@@ -85,5 +88,36 @@ describe("LessonContent", () => {
     expect(
       screen.queryByRole("region", { name: "Come lo spiegheresti a Luca" }),
     ).not.toBeInTheDocument();
+  });
+
+  it("shows the badge with subject, step and done", () => {
+    render(<LessonContent {...baseProps} isDone={true} />);
+
+    expect(
+      screen.getByText("Storia contemporanea · Tappa 3"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Fatta")).toBeInTheDocument();
+  });
+
+  it("shows the badge just with done when label is null", () => {
+    render(
+      <LessonContent {...baseProps} isDone={true} step={null} subject={null} />,
+    );
+
+    expect(
+      screen.queryByText("Storia contemporanea · Tappa 3"),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByTestId("lesson-badge")).not.toBeInTheDocument();
+    expect(screen.getByText("Fatta")).toBeInTheDocument();
+  });
+
+  it("shows nothing when subject is null, step is null and isDone is false", () => {
+    render(<LessonContent {...baseProps} step={null} subject={null} />);
+
+    expect(
+      screen.queryByText("Storia contemporanea · Tappa 3"),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByTestId("lesson-badge")).not.toBeInTheDocument();
+    expect(screen.queryByText("Fatta")).not.toBeInTheDocument();
   });
 });

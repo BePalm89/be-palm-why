@@ -31,7 +31,9 @@ const getLesson = async (id: string) => {
 
   const response = await supabase
     .from("lessons")
-    .select("title, subject_label, main_idea, step, body, kid_version")
+    .select(
+      "id,title, subject_label, main_idea, step, body, kid_version,is_done",
+    )
     .eq("id", id)
     .maybeSingle();
 
@@ -40,11 +42,13 @@ const getLesson = async (id: string) => {
 
 const mapLesson = (data: LessonRow): LessonContentProps => {
   return {
+    id: data.id,
     title: data.title,
     subject: data.subject_label,
     step: data.step,
     mainIdea: data.main_idea,
     body: data.body,
     kidVersion: data.kid_version,
+    isDone: data.is_done,
   };
 };

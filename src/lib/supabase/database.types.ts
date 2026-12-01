@@ -51,6 +51,7 @@ export type Database = {
           question: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           answer: string
           created_at?: string
@@ -94,6 +95,7 @@ export type Database = {
           transcript: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           audio_path?: string | null
           created_at?: string
@@ -135,12 +137,13 @@ export type Database = {
           lesson_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           chunk_index: number
           content: string
           created_at?: string
           embedding: string
-          fts?: unknown
+          fts?: never
           id?: string
           lesson_id: string
           user_id?: string
@@ -150,7 +153,7 @@ export type Database = {
           content?: string
           created_at?: string
           embedding?: string
-          fts?: unknown
+          fts?: never
           id?: string
           lesson_id?: string
           user_id?: string
@@ -173,6 +176,7 @@ export type Database = {
           deep_dive: Json | null
           fun_facts: string[]
           id: string
+          is_done: boolean
           kid_version: string | null
           main_idea: string | null
           next_step: string | null
@@ -185,6 +189,7 @@ export type Database = {
           type: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -192,6 +197,7 @@ export type Database = {
           deep_dive?: Json | null
           fun_facts?: string[]
           id?: string
+          is_done?: boolean
           kid_version?: string | null
           main_idea?: string | null
           next_step?: string | null
@@ -211,6 +217,7 @@ export type Database = {
           deep_dive?: Json | null
           fun_facts?: string[]
           id?: string
+          is_done?: boolean
           kid_version?: string | null
           main_idea?: string | null
           next_step?: string | null
@@ -234,6 +241,7 @@ export type Database = {
           total_steps: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           color?: string | null
           created_at?: string
