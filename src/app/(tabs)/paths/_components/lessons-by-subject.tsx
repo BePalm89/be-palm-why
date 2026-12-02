@@ -30,12 +30,9 @@ export default async function LessonsBySubject({
   const grouped = groupLessonsBySubject(sortedLessonByStep);
 
   const subjectSections = pathsResponse.data.map((path) => {
-    const steps =
-      grouped[path.subject]?.map((g) => {
-        return { step: g.step, is_done: g.is_done };
-      }) ?? [];
+    const lessons = grouped[path.subject] ?? [];
 
-    const progress = pathProgress(path.total_steps, steps);
+    const progress = pathProgress(path.total_steps, lessons);
 
     return {
       subject: path.subject,
@@ -43,7 +40,7 @@ export default async function LessonsBySubject({
       color: path.color,
       totalStep: path.total_steps,
       stepDone: progress.done,
-      lessons: grouped[path.subject] ?? [],
+      lessons,
     };
   });
 
