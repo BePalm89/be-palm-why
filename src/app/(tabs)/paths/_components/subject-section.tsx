@@ -1,7 +1,10 @@
 import CollapsibleLessonList from "./collapsible-lesson-list";
 import type { Lesson } from "@/lib/types/lesson";
 
-export type LessonItem = Pick<Lesson, "id" | "step" | "title" | "date">;
+export type LessonItem = Pick<
+  Lesson,
+  "id" | "step" | "title" | "date" | "is_done"
+>;
 
 export type SubjectSectionProps = {
   color: string | null;

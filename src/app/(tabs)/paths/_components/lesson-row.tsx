@@ -1,6 +1,6 @@
 import type { LessonItem } from "./subject-section";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { Check, ChevronRight, Circle } from "lucide-react";
 import { formatDayMonth } from "@/lib/utils/date";
 
 export type LessonRowProps = LessonItem & {
@@ -13,6 +13,7 @@ export default function LessonRow({
   date,
   id,
   color,
+  is_done,
 }: LessonRowProps) {
   const formattedDate = formatDayMonth(date);
   const subjectColor = color ?? "var(--color-ink)";
@@ -35,7 +36,20 @@ export default function LessonRow({
         </p>
         <div className="flex min-w-0 grow flex-col gap-0.5">
           <p className="text-base font-bold">{title}</p>
-          <p className="text-sm text-muted">{formattedDate}</p>
+          <p className="flex items-center gap-1.5 text-sm text-muted">
+            <span>{formattedDate}</span> <span aria-hidden="true">·</span>
+            {is_done ? (
+              <span className="inline-flex items-center gap-1 font-bold text-done-text">
+                <Check size={14} strokeWidth={3} aria-hidden="true" />
+                Fatta
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1 font-bold">
+                <Circle size={14} strokeWidth={3} aria-hidden="true" />
+                Da fare
+              </span>
+            )}
+          </p>
         </div>
         <ChevronRight
           size={20}
