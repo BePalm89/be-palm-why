@@ -15,6 +15,7 @@ const baseProps: SubjectSectionProps = {
       step: 1,
       title: "Cos'è uno Stato e a cosa serve una Costituzione",
       date: "2026-10-10",
+      is_done: true,
     },
   ],
   totalStep: 12,
@@ -65,6 +66,7 @@ describe("SubjectSection", () => {
             step: 2,
             title: "cosa è lo stato parte 2",
             date: "2026-10-17",
+            is_done: true,
           },
         ]}
       />,
