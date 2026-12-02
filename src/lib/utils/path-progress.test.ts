@@ -78,6 +78,14 @@ describe("pathProgress", () => {
       ],
       expected: { done: 2, percent: 20 },
     },
+    {
+      totalSteps: 10,
+      steps: [
+        { step: 2, is_done: true },
+        { step: 2, is_done: true },
+      ],
+      expected: { done: 1, percent: 10 },
+    },
   ])(
     "returns $expected when total step is $totalSteps and steps is $steps",
     ({ totalSteps, steps, expected }) => {
