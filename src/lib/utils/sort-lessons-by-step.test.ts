@@ -6,17 +6,19 @@ const lesson = (
   title: string,
   step: number | null,
   date: string,
+  is_done: boolean,
 ) => ({
   id,
   title,
   subject: "fisica",
   step,
   date,
+  is_done,
 });
 
-const galileo = lesson("1", "Galileo", 1, "2026-10-10");
-const numeriPrimi = lesson("2", "Numeri primi", 1, "2026-10-11");
-const newton = lesson("3", "Newton", 2, "2026-10-17");
+const galileo = lesson("1", "Galileo", 1, "2026-10-10", true);
+const numeriPrimi = lesson("2", "Numeri primi", 1, "2026-10-11", true);
+const newton = lesson("3", "Newton", 2, "2026-10-17", true);
 
 const cases = [
   {
