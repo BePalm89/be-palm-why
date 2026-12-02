@@ -75,6 +75,8 @@ describe("setLessonDone", () => {
       expect(eq).toHaveBeenCalledWith("id", VALID_ID);
 
       expect(revalidatePath).toHaveBeenCalledWith(`/lessons/${VALID_ID}`);
+      expect(revalidatePath).toHaveBeenCalledWith("/");
+      expect(revalidatePath).toHaveBeenCalledWith("/paths");
 
       expect(result).toBeUndefined();
     },

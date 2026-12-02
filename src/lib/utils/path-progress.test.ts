@@ -4,15 +4,79 @@ import { pathProgress } from "./path-progress";
 describe("pathProgress", () => {
   it.each([
     { totalSteps: 10, steps: [], expected: { done: 0, percent: 0 } },
-    { totalSteps: 10, steps: [1], expected: { done: 1, percent: 10 } },
-    { totalSteps: 10, steps: [1, 2, 2], expected: { done: 2, percent: 20 } },
-    { totalSteps: 10, steps: [1, null, 2], expected: { done: 2, percent: 20 } },
-    { totalSteps: 2, steps: [1, 2, 3], expected: { done: 3, percent: null } },
-    { totalSteps: 14, steps: [1], expected: { done: 1, percent: 7 } },
+    {
+      totalSteps: 10,
+      steps: [{ step: 1, is_done: true }],
+      expected: { done: 1, percent: 10 },
+    },
+    {
+      totalSteps: 10,
+      steps: [
+        { step: 1, is_done: true },
+        { step: 2, is_done: true },
+        { step: 2, is_done: false },
+      ],
+      expected: { done: 2, percent: 20 },
+    },
+    {
+      totalSteps: 10,
+      steps: [
+        { step: 1, is_done: true },
+        { step: null, is_done: true },
+        { step: 2, is_done: true },
+      ],
+      expected: { done: 2, percent: 20 },
+    },
+    {
+      totalSteps: 2,
+      steps: [
+        { step: 1, is_done: true },
+        { step: 2, is_done: true },
+        { step: 3, is_done: true },
+      ],
+      expected: { done: 3, percent: null },
+    },
     {
       totalSteps: 14,
-      steps: [1, 2, 3, 4, 5],
+      steps: [{ step: 1, is_done: true }],
+      expected: { done: 1, percent: 7 },
+    },
+    {
+      totalSteps: 14,
+      steps: [
+        { step: 1, is_done: true },
+        { step: 2, is_done: true },
+        { step: 3, is_done: true },
+        { step: 4, is_done: true },
+        { step: 5, is_done: true },
+      ],
       expected: { done: 5, percent: 35 },
+    },
+    {
+      totalSteps: 10,
+      steps: [
+        { step: 1, is_done: false },
+        { step: 2, is_done: false },
+        { step: 3, is_done: false },
+      ],
+      expected: { done: 0, percent: 0 },
+    },
+    {
+      totalSteps: 10,
+      steps: [
+        { step: 1, is_done: true },
+        { step: 2, is_done: false },
+      ],
+      expected: { done: 1, percent: 10 },
+    },
+    {
+      totalSteps: 10,
+      steps: [
+        { step: 2, is_done: false },
+        { step: 2, is_done: true },
+        { step: 1, is_done: true },
+      ],
+      expected: { done: 2, percent: 20 },
     },
   ])(
     "returns $expected when total step is $totalSteps and steps is $steps",

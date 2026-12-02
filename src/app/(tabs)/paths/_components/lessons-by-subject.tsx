@@ -30,7 +30,10 @@ export default async function LessonsBySubject({
   const grouped = groupLessonsBySubject(sortedLessonByStep);
 
   const subjectSections = pathsResponse.data.map((path) => {
-    const steps = grouped[path.subject]?.map((g) => g.step) ?? [];
+    const steps =
+      grouped[path.subject]?.map((g) => {
+        return { step: g.step, is_done: g.is_done };
+      }) ?? [];
 
     const progress = pathProgress(path.total_steps, steps);
 
@@ -85,7 +88,7 @@ const getLessons = async () => {
 
   const response = await supabase
     .from("lessons")
-    .select("id, date, subject, step, title")
+    .select("id, date, subject, step, title, is_done")
     .order("step");
 
   return response;

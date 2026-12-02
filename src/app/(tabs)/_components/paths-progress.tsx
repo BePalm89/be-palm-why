@@ -48,6 +48,8 @@ const getPaths = async () => {
 const getLessonSteps = async () => {
   const supabase = await createClient();
 
-  const response = await supabase.from("lessons").select("subject, step");
+  const response = await supabase
+    .from("lessons")
+    .select("subject, step, is_done");
   return response;
 };

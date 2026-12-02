@@ -5,32 +5,51 @@ describe("groupStepsBySubject", () => {
   it.each([
     {
       lessons: [
-        { subject: "fisica", step: 1 },
-        { subject: "arte", step: 1 },
-        { subject: "fisica", step: 2 },
+        { subject: "fisica", step: 1, is_done: true },
+        { subject: "arte", step: 1, is_done: true },
+        { subject: "fisica", step: 2, is_done: true },
       ],
       name: "mixed subject",
-      expected: { fisica: [1, 2], arte: [1] },
+      expected: {
+        fisica: [
+          { step: 1, is_done: true },
+          { step: 2, is_done: true },
+        ],
+        arte: [{ step: 1, is_done: true }],
+      },
     },
     { lessons: [], name: "no lesson", expected: {} },
     {
       lessons: [
-        { subject: "fisica", step: null },
-        { subject: "arte", step: 1 },
-        { subject: "fisica", step: 2 },
+        { subject: "fisica", step: null, is_done: true },
+        { subject: "arte", step: 1, is_done: true },
+        { subject: "fisica", step: 2, is_done: true },
       ],
       name: "null step",
-      expected: { fisica: [null, 2], arte: [1] },
+      expected: {
+        fisica: [
+          { step: null, is_done: true },
+          { step: 2, is_done: true },
+        ],
+        arte: [{ step: 1, is_done: true }],
+      },
     },
     {
       lessons: [
-        { subject: "fisica", step: 1 },
-        { subject: "arte", step: 1 },
-        { subject: "scienza", step: 1 },
-        { subject: "scienza", step: 2 },
+        { subject: "fisica", step: 1, is_done: false },
+        { subject: "arte", step: 1, is_done: false },
+        { subject: "scienza", step: 1, is_done: true },
+        { subject: "scienza", step: 2, is_done: true },
       ],
       name: "different lessons",
-      expected: { fisica: [1], arte: [1], scienza: [1, 2] },
+      expected: {
+        fisica: [{ step: 1, is_done: false }],
+        arte: [{ step: 1, is_done: false }],
+        scienza: [
+          { step: 1, is_done: true },
+          { step: 2, is_done: true },
+        ],
+      },
     },
   ])(
     "returns $expected when the lessons are $name",

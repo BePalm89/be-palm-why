@@ -1,6 +1,9 @@
 import type { Lesson } from "@/lib/types/lesson";
 
-type LessonItem = Pick<Lesson, "id" | "title" | "step" | "subject" | "date">;
+type LessonItem = Pick<
+  Lesson,
+  "id" | "title" | "step" | "subject" | "date" | "is_done"
+>;
 
 export const groupLessonsBySubject = (
   lessons: LessonItem[],
@@ -17,6 +20,7 @@ export const groupLessonsBySubject = (
       title: lesson.title,
       date: lesson.date,
       step: lesson.step,
+      is_done: lesson.is_done,
     });
   }
 

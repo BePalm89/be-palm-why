@@ -34,4 +34,6 @@ export async function setLessonDone(lessonId: string, done: boolean) {
   }
 
   revalidatePath(`/lessons/${lessonId}`);
+  revalidatePath("/");
+  revalidatePath("/paths");
 }

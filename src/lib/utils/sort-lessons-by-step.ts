@@ -1,6 +1,9 @@
 import type { Lesson } from "@/lib/types/lesson";
 
-type LessonItem = Pick<Lesson, "id" | "title" | "step" | "subject" | "date">;
+type LessonItem = Pick<
+  Lesson,
+  "id" | "title" | "step" | "subject" | "date" | "is_done"
+>;
 
 export const sortLessonsByStep = (lessons: LessonItem[]): LessonItem[] => {
   return [...lessons].sort((a, b) => {
