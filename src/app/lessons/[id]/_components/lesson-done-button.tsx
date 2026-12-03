@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useOptimistic, useState, useTransition } from "react";
 import { setLessonDone } from "../actions";
 import { CircleCheck, RotateCcw } from "lucide-react";
 
@@ -18,6 +18,7 @@ export default function LessonDoneButton({
 }: LessonDoneButtonProps) {
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  const [optimisticIsDone, setOptimisticIsDone] = useOptimistic(isDone);
 
   const variant = isDone
     ? "border-2 border-ink bg-white text-ink"
@@ -27,6 +28,7 @@ export default function LessonDoneButton({
     if (isPending) return;
     setError(null);
     startTransition(async () => {
+      setOptimisticIsDone(!isDone);
       const result = await setLessonDone(lessonId, !isDone);
       if (result?.error) {
         setError(result.error);
@@ -41,12 +43,12 @@ export default function LessonDoneButton({
         onClick={handleClick}
         aria-disabled={isPending}
       >
-        {isDone ? (
+        {optimisticIsDone ? (
           <RotateCcw size={22} aria-hidden="true" />
         ) : (
           <CircleCheck size={22} aria-hidden="true" />
         )}
-        {isDone ? "Segna come da fare" : "Segna come fatta"}
+        {optimisticIsDone ? "Segna come da fare" : "Segna come fatta"}
       </button>
       {error && (
         <p
