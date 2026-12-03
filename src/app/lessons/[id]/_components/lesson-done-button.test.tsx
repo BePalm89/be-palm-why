@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setLessonDone } from "../actions";
@@ -62,5 +62,58 @@ describe("LessonDoneButton", () => {
 
     await userEvent.click(screen.getByRole("button"));
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("switches to 'Segna come da fare' right after the click and keeps it when the save succeeds", async () => {
+    const { promise, resolve } = Promise.withResolvers<undefined>();
+    vi.mocked(setLessonDone).mockReturnValue(promise);
+
+    const { rerender } = render(
+      <LessonDoneButton lessonId="id1" isDone={false} />,
+    );
+
+    await userEvent.click(screen.getByRole("button"));
+
+    expect(
+      screen.getByRole("button", { name: "Segna come da fare" }),
+    ).toBeInTheDocument();
+
+    rerender(<LessonDoneButton lessonId="id1" isDone={true} />);
+
+    resolve(undefined);
+
+    await waitFor(() =>
+      expect(screen.getByRole("button")).toHaveAttribute(
+        "aria-disabled",
+        "false",
+      ),
+    );
+
+    expect(
+      await screen.findByRole("button", { name: "Segna come da fare" }),
+    ).toBeInTheDocument();
+  });
+
+  it("goes back to 'Segna come fatta' and shows the error when the save fails", async () => {
+    const { promise, resolve } = Promise.withResolvers<
+      { error: string } | undefined
+    >();
+    vi.mocked(setLessonDone).mockReturnValue(promise);
+
+    render(<LessonDoneButton lessonId="id1" isDone={false} />);
+
+    await userEvent.click(screen.getByRole("button"));
+
+    expect(
+      screen.getByRole("button", { name: "Segna come da fare" }),
+    ).toBeInTheDocument();
+
+    resolve({ error: ERROR });
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(ERROR);
+
+    expect(
+      screen.getByRole("button", { name: "Segna come fatta" }),
+    ).toBeInTheDocument();
   });
 });
