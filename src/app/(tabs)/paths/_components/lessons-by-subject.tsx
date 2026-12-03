@@ -85,8 +85,7 @@ const getLessons = async () => {
 
   const response = await supabase
     .from("lessons")
-    .select("id, date, subject, step, title, is_done")
-    .order("step");
+    .select("id, date, subject, step, title, is_done");
 
   return response;
 };
