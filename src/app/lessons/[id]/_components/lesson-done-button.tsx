@@ -20,7 +20,7 @@ export default function LessonDoneButton({
   const [error, setError] = useState<string | null>(null);
   const [optimisticIsDone, setOptimisticIsDone] = useOptimistic(isDone);
 
-  const variant = isDone
+  const variant = optimisticIsDone
     ? "border-2 border-ink bg-white text-ink"
     : "bg-ink text-white";
 

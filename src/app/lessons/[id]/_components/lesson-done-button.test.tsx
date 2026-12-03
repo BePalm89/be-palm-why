@@ -90,7 +90,7 @@ describe("LessonDoneButton", () => {
     );
 
     expect(
-      await screen.findByRole("button", { name: "Segna come da fare" }),
+      screen.getByRole("button", { name: "Segna come da fare" }),
     ).toBeInTheDocument();
   });
 
