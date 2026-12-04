@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { hasPendingLessonToday } from "./has-pending-lesson.today";
+import { hasPendingLessonToday } from "./has-pending-lesson-today";
 
 const cases = [
   {
