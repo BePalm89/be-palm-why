@@ -1,3 +1,3 @@
-export function isActive(pathname: string, href: string): boolean {
+export const isActive = (pathname: string, href: string): boolean => {
   return pathname === href || pathname.startsWith(href + "/");
-}
+};

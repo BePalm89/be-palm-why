@@ -14,10 +14,7 @@ export const formatDate = (date: Date): string => {
 };
 
 export const isToday = (lessonDate: string, now: Date): boolean => {
-  const todayInMadrid = new Intl.DateTimeFormat("en-CA", {
-    timeZone: TIME_ZONE,
-  }).format(now);
-
+  const todayInMadrid = toMadridDate(now);
   return lessonDate === todayInMadrid;
 };
 
@@ -31,4 +28,10 @@ export const formatDayMonth = (dateString: string): string => {
   }).format(date);
 
   return dateOnly;
+};
+
+export const toMadridDate = (now: Date): string => {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: TIME_ZONE,
+  }).format(now);
 };

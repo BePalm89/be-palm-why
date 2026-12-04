@@ -6,7 +6,6 @@ export const groupStepsBySubject = (
   lessons: LessonItem[],
 ): Record<string, Pick<Lesson, "step" | "is_done">[]> => {
   const result: Record<string, Pick<Lesson, "step" | "is_done">[]> = {};
-  console.log(lessons);
 
   for (const lesson of lessons) {
     if (!Object.hasOwn(result, lesson.subject)) {
