@@ -6,7 +6,7 @@ import PathsProgress from "./_components/paths-progress";
 import PathsProgressSkeleton from "./_components/paths-progress-skeleton";
 import StreakBadge from "./_components/streak-badge";
 
-export default async function TodayPage() {
+export default function TodayPage() {
   return (
     <div className="mb-3">
       <div className="my-4 flex flex-col gap-1">
