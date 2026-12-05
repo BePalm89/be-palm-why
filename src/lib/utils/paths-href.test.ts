@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { pathsHref } from "./paths-href";
-import { Status } from "./parse-status-param";
+import { Status } from "../types/status-filter";
 
 type Case = {
   paramSubject: string | null;

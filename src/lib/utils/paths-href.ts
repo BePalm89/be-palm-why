@@ -1,8 +1,8 @@
-import { Status } from "./parse-status-param";
+import { StatusFilter } from "../types/status-filter";
 
 export const pathsHref = (
   paramSubject: string | null,
-  paramStatus: Status,
+  paramStatus: StatusFilter,
 ): string => {
   const baseUrl = "/paths";
 

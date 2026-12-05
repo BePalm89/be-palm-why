@@ -1,8 +1,8 @@
-export type Status = "done" | "todo" | null;
+import { StatusFilter } from "../types/status-filter";
 
 export const parseStatusParam = (
   param: string | string[] | undefined,
-): Status => {
+): StatusFilter => {
   if (param === undefined || Array.isArray(param)) return null;
 
   const normalizedParam = param.toLowerCase().trim();
