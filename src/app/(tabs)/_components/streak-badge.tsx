@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { toMadridDate } from "@/lib/utils/date";
 import { streak } from "@/lib/utils/streak";
 import StreakChip from "./streak-chip";
+import { hasPendingLessonToday } from "@/lib/utils/has-pending-lesson-today";
 
 export default async function StreakBadge() {
   const { data, error } = await getLessonDateAndIsDone();
@@ -12,7 +13,9 @@ export default async function StreakBadge() {
 
   const streakNumber = streak(data, today);
 
-  return <StreakChip streak={streakNumber} />;
+  const waitingForToday = hasPendingLessonToday(data, today);
+
+  return <StreakChip streak={streakNumber} waitingForToday={waitingForToday} />;
 }
 
 const getLessonDateAndIsDone = async () => {
