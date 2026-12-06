@@ -12,6 +12,7 @@ export type SubjectSectionProps = {
   lessons: LessonItem[];
   totalStep: number;
   stepDone: number;
+  emptyMessage: string;
 };
 
 export default function SubjectSection({
@@ -20,6 +21,7 @@ export default function SubjectSection({
   lessons,
   totalStep,
   stepDone,
+  emptyMessage,
 }: SubjectSectionProps) {
   const screenReaderProgressLabel =
     stepDone === 1
@@ -47,7 +49,7 @@ export default function SubjectSection({
         <CollapsibleLessonList lessons={lessons} color={color} />
       ) : (
         <p className="rounded-[20px] bg-white px-4.5 py-4 text-[15px] text-muted">
-          Non hai ancora nessuna lezione per questo percorso
+          {emptyMessage}
         </p>
       )}
     </section>

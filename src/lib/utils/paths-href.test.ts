@@ -1,10 +1,10 @@
 import { describe, it, expect } from "vitest";
 import { pathsHref } from "./paths-href";
-import { Status } from "../types/status-filter";
+import { StatusFilter } from "../types/status-filter";
 
 type Case = {
   paramSubject: string | null;
-  paramStatus: Status;
+  paramStatus: StatusFilter;
   expected: string;
 };
 

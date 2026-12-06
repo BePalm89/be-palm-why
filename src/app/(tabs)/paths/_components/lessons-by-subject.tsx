@@ -3,15 +3,17 @@ import SubjectSection from "./subject-section";
 import { groupLessonsBySubject } from "@/lib/utils/group-lessons-by-subject";
 import { pathProgress } from "@/lib/utils/path-progress";
 import { sortLessonsByStep } from "@/lib/utils/sort-lessons-by-step";
-import FilterBySubject from "./filter-by-subject";
 import { parseSubjectParam } from "@/lib/utils/parse-subject-param";
+import Filters from "./filters";
+import { parseStatusParam } from "@/lib/utils/parse-status-param";
+import { StatusFilter } from "@/lib/types/status-filter";
 
 export default async function LessonsBySubject({
   searchParams,
 }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
-  const { subject } = await searchParams;
+  const { subject, status } = await searchParams;
 
   const [pathsResponse, lessonsResponse] = await Promise.all([
     getPaths(),
@@ -24,6 +26,7 @@ export default async function LessonsBySubject({
   const allowedPathList = pathsResponse.data.map((path) => path.subject);
 
   const parsedSubjectParam = parseSubjectParam(subject, allowedPathList);
+  const parsedStatusParam = parseStatusParam(status);
 
   const sortedLessonByStep = sortLessonsByStep(lessonsResponse.data);
 
@@ -34,13 +37,22 @@ export default async function LessonsBySubject({
 
     const progress = pathProgress(path.total_steps, lessons);
 
+    const visibleLessons = lessons.filter(
+      (lesson) =>
+        parsedStatusParam === null ||
+        lesson.is_done === (parsedStatusParam === "done"),
+    );
+
+    const emptyMessage = emptyMessageLabel(parsedStatusParam);
+
     return {
       subject: path.subject,
       labelSubject: path.label,
       color: path.color,
       totalStep: path.total_steps,
       stepDone: progress.done,
-      lessons,
+      lessons: visibleLessons,
+      emptyMessage,
     };
   });
 
@@ -50,10 +62,12 @@ export default async function LessonsBySubject({
 
   return (
     <>
-      <FilterBySubject
+      <Filters
         paths={pathsResponse.data}
         subjectParam={parsedSubjectParam}
+        statusParam={parsedStatusParam}
       />
+
       <div className="flex flex-col gap-5">
         {filteredSubjectSections.length ? (
           filteredSubjectSections.map((section) => {
@@ -88,4 +102,15 @@ const getLessons = async () => {
     .select("id, date, subject, step, title, is_done");
 
   return response;
+};
+
+const emptyMessageLabel = (parsedStatusParam: StatusFilter): string => {
+  if (parsedStatusParam === null) {
+    return "Non hai ancora nessuna lezione per questo percorso";
+  }
+
+  if (parsedStatusParam === "todo") {
+    return "Hai fatto tutte le lezioni di questo percorso 🎉";
+  }
+  return "Nessuna lezione fatta in questo percorso";
 };

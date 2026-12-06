@@ -1,11 +1,14 @@
 import Link from "next/link";
 import type { Tables } from "@/lib/supabase/database.types";
+import { StatusFilter } from "@/lib/types/status-filter";
+import { pathsHref } from "@/lib/utils/paths-href";
 
 type PathOption = Pick<Tables<"paths">, "subject" | "label">;
 
 export type FilterBySubjectProps = {
   paths: PathOption[];
   subjectParam: string | null;
+  statusParam: StatusFilter;
 };
 
 const chipClassName = (isActive: boolean) =>
@@ -16,6 +19,7 @@ const chipClassName = (isActive: boolean) =>
 export default function FilterBySubject({
   paths,
   subjectParam,
+  statusParam,
 }: FilterBySubjectProps) {
   const isAllActive = subjectParam === null;
 
@@ -25,7 +29,7 @@ export default function FilterBySubject({
       className="flex gap-2 overflow-x-auto pb-2"
     >
       <Link
-        href="/paths"
+        href={pathsHref(null, statusParam)}
         aria-current={isAllActive ? "page" : undefined}
         className={chipClassName(isAllActive)}
       >
@@ -35,10 +39,12 @@ export default function FilterBySubject({
       {paths.map((path) => {
         const isActive = subjectParam === path.subject;
 
+        const link = pathsHref(path.subject, statusParam);
+
         return (
           <Link
             key={path.subject}
-            href={`/paths?subject=${encodeURIComponent(path.subject)}`}
+            href={link}
             aria-current={isActive ? "page" : undefined}
             className={chipClassName(isActive)}
           >
