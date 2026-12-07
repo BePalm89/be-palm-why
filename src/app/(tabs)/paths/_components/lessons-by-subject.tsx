@@ -6,7 +6,7 @@ import { sortLessonsByStep } from "@/lib/utils/sort-lessons-by-step";
 import { parseSubjectParam } from "@/lib/utils/parse-subject-param";
 import Filters from "./filters";
 import { parseStatusParam } from "@/lib/utils/parse-status-param";
-import { StatusFilter } from "@/lib/types/status-filter";
+import { emptyMessageLabel } from "../_utils/empty-message-label";
 
 export default async function LessonsBySubject({
   searchParams,
@@ -43,7 +43,7 @@ export default async function LessonsBySubject({
         lesson.is_done === (parsedStatusParam === "done"),
     );
 
-    const emptyMessage = emptyMessageLabel(parsedStatusParam);
+    const emptyMessage = emptyMessageLabel(parsedStatusParam, lessons.length);
 
     return {
       subject: path.subject,
@@ -102,15 +102,4 @@ const getLessons = async () => {
     .select("id, date, subject, step, title, is_done");
 
   return response;
-};
-
-const emptyMessageLabel = (parsedStatusParam: StatusFilter): string => {
-  if (parsedStatusParam === null) {
-    return "Non hai ancora nessuna lezione per questo percorso";
-  }
-
-  if (parsedStatusParam === "todo") {
-    return "Hai fatto tutte le lezioni di questo percorso 🎉";
-  }
-  return "Nessuna lezione fatta in questo percorso";
 };

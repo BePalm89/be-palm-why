@@ -15,6 +15,7 @@ const baseProps: FilterBySubjectProps = {
     { subject: "arte & design", label: "Arte & Design" },
   ],
   subjectParam: "fisica",
+  statusParam: null,
 };
 
 describe("FilterBySubject", () => {

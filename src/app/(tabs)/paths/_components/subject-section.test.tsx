@@ -20,6 +20,7 @@ const baseProps: SubjectSectionProps = {
   ],
   totalStep: 12,
   stepDone: 1,
+  emptyMessage: "",
 };
 
 describe("SubjectSection", () => {
@@ -41,7 +42,13 @@ describe("SubjectSection", () => {
   });
 
   it("shows 'Non hai ancora nessuna lezione per questo percorso' when the lessons is an empty array", () => {
-    render(<SubjectSection {...baseProps} lessons={[]} />);
+    render(
+      <SubjectSection
+        {...baseProps}
+        lessons={[]}
+        emptyMessage="Non hai ancora nessuna lezione per questo percorso"
+      />,
+    );
 
     const labelSubject = screen.getByRole("heading", {
       level: 2,
