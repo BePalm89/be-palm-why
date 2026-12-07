@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, afterEach } from "vitest";
-import StreakChip, { type StreakChipProps } from "./streak-chip";
+import StreakChip from "./streak-chip";
 import { cleanup, render, screen } from "@testing-library/react";
 
 afterEach(cleanup);
