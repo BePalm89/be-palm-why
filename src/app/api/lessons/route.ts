@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { parseSubjectQuery } from "@/lib/utils/parse-subject-query";
+import { LessonsListItem } from "@/lib/types/lessons-list";
 
 export async function GET(request: NextRequest) {
   const supabase = await createClient();
@@ -36,7 +37,7 @@ export async function GET(request: NextRequest) {
 
   let query = supabase
     .from("lessons")
-    .select("id, date, subject, step, title")
+    .select("id, date, subject, step, title, subject_label")
     .order("date", { ascending: false });
 
   if (subjectFilter !== null) {
@@ -52,5 +53,5 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  return NextResponse.json(lessons);
+  return NextResponse.json<LessonsListItem[]>(lessons);
 }
