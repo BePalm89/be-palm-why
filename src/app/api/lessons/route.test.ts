@@ -8,7 +8,14 @@ vi.mock("@/lib/supabase/server", () => ({
 }));
 
 const LESSONS = [
-  { id: "1", date: "2026-11-30", subject: "fisica", step: 1, title: "Leve" },
+  {
+    id: "1",
+    date: "2026-11-30",
+    subject: "fisica",
+    step: 1,
+    title: "Leve",
+    color: null,
+  },
 ];
 
 type Result = { data: unknown; error: unknown };

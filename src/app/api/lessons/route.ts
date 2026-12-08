@@ -16,7 +16,7 @@ export async function GET(request: NextRequest) {
 
   const subject = request.nextUrl.searchParams.getAll("subject");
 
-  const pathsResponse = await supabase.from("paths").select("subject");
+  const pathsResponse = await supabase.from("paths").select("subject, color");
 
   if (pathsResponse.error) {
     return NextResponse.json(
@@ -26,6 +26,10 @@ export async function GET(request: NextRequest) {
   }
 
   const allowList = pathsResponse.data.map((path) => path.subject);
+
+  const mapSubjectColor = new Map<string, string | null>(
+    pathsResponse.data.map((path) => [path.subject, path.color]),
+  );
 
   const parsedSubject = parseSubjectQuery(subject, allowList);
 
@@ -53,5 +57,9 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  return NextResponse.json<LessonsListItem[]>(lessons);
+  const mapLessonWithColor: LessonsListItem[] = lessons.map((lesson) => {
+    return { ...lesson, color: mapSubjectColor.get(lesson.subject) ?? null };
+  });
+
+  return NextResponse.json<LessonsListItem[]>(mapLessonWithColor);
 }
