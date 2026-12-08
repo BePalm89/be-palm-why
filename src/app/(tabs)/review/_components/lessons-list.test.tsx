@@ -109,8 +109,8 @@ describe("LessonsList", () => {
   });
 
   it("aborts the fetch request when the component unmounts", () => {
-    const fetchMock = vi.fn(
-      (_url: string, options?: RequestInit) => new Promise<Response>(() => {}),
+    const fetchMock = vi.fn<typeof fetch>(
+      () => new Promise<Response>(() => {}),
     );
 
     vi.stubGlobal("fetch", fetchMock);
