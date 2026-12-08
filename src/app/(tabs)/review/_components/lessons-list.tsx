@@ -12,9 +12,12 @@ export default function LessonsList() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    const controller = new AbortController();
+    const signal = controller.signal;
+
     const loadLessons = async () => {
       try {
-        const response = await fetch("/api/lessons");
+        const response = await fetch("/api/lessons", { signal });
         if (!response.ok) {
           setHasError(true);
           return;
@@ -22,13 +25,20 @@ export default function LessonsList() {
         const data = await response.json();
         setLessons(data);
       } catch {
-        setHasError(true);
+        if (!signal.aborted) {
+          setHasError(true);
+        }
       } finally {
-        setIsLoading(false);
+        if (!signal.aborted) {
+          setIsLoading(false);
+        }
       }
     };
 
     loadLessons();
+    return () => {
+      controller.abort();
+    };
   }, []);
 
   if (isLoading)
