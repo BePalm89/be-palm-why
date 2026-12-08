@@ -8,7 +8,6 @@ export default function LessonsListRow({
   id,
   date,
   title,
-  subject,
   subject_label,
   step,
   color,
