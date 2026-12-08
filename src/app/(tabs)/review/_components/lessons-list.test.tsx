@@ -107,4 +107,22 @@ describe("LessonsList", () => {
       screen.queryByText("Ancora niente da ripassare"),
     ).not.toBeInTheDocument();
   });
+
+  it("aborts the fetch request when the component unmounts", () => {
+    const fetchMock = vi.fn(
+      (_url: string, options?: RequestInit) => new Promise<Response>(() => {}),
+    );
+
+    vi.stubGlobal("fetch", fetchMock);
+
+    const { unmount } = render(<LessonsList />);
+
+    const signal = fetchMock.mock.calls[0][1]?.signal;
+
+    expect(signal?.aborted).toBe(false);
+
+    unmount();
+
+    expect(signal?.aborted).toBe(true);
+  });
 });
