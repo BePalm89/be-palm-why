@@ -125,4 +125,25 @@ describe("LessonsList", () => {
 
     expect(signal?.aborted).toBe(true);
   });
+
+  it("does not show the error message when a request is aborted (Strict Mode)", async () => {
+    const fetchMock = vi.fn<typeof fetch>((_url, { signal } = {}) => {
+      if (fetchMock.mock.calls.length === 1) {
+        return new Promise<Response>((_resolve, reject) => {
+          signal?.addEventListener("abort", () => {
+            reject(new DOMException("Aborted", "AbortError"));
+          });
+        });
+      }
+      return Promise.resolve(jsonResponse(LESSONS));
+    });
+
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<LessonsList />, { reactStrictMode: true });
+
+    expect(await screen.findByText("Newton")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
 });
