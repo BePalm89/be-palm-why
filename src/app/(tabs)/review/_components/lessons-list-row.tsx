@@ -30,6 +30,7 @@ export default function LessonsListRow({
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
             {label && (
               <span
+                data-testid="lesson-badge"
                 className="rounded-full px-2.5 py-1.25 text-[13px] leading-none font-bold"
                 style={{
                   color: badgeColor,
