@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import type { LessonsListItem } from "@/lib/types/lessons-list";
-import { CircleAlert, Link, Repeat } from "lucide-react";
-import LessonsListRow from "./lessons-list.row";
+import { CircleAlert, Repeat } from "lucide-react";
+import LessonsListRow from "./lessons-list-row";
+import Link from "next/link";
 
 export default function LessonsList() {
   const [lessons, setLessons] = useState<LessonsListItem[]>([]);
@@ -83,8 +84,8 @@ export default function LessonsList() {
     );
 
   return (
-    <div>
-      <ul>
+    <div className="rounded-[20px] bg-white px-4.5">
+      <ul className="divide-y divide-track">
         {lessons.map((lesson) => (
           <li key={lesson.id}>
             <LessonsListRow {...lesson} />
