@@ -12,6 +12,11 @@ export const parseTitleQuery = (
       return { ok: false, error: "Il titolo contiene più di 100 caratteri" };
     }
 
+    // Escape dei jolly di LIKE (\ % _) così vengono cercati come testo.
+    // "*" NON è gestito: PostgREST lo trasforma in "%" nei filtri like/ilike
+    // e non c'è modo di fare l'escape. Una ricerca con "*" fa da jolly:
+    // limite accettato (RLS mostra comunque solo le lezioni dell'utente).
+
     let escaped = "";
 
     for (const char of normalizedParam) {

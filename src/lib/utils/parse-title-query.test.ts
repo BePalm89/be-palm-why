@@ -26,6 +26,11 @@ const cases = [
     queryParam: ["%".repeat(60)],
     expected: { ok: true, title: "%" + "\\%".repeat(60) + "%" },
   },
+  // limite noto: "*" resta un jolly (vedi commento in parseTitleQuery)
+  {
+    queryParam: ["*"],
+    expected: { ok: true, title: "%*%" },
+  },
 ];
 
 describe("parseTitleQuery", () => {

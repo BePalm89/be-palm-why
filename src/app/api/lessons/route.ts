@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { parseSubjectQuery } from "@/lib/utils/parse-subject-query";
 import { LessonsListItem } from "@/lib/types/lessons-list";
+import { parseTitleQuery } from "@/lib/utils/parse-title-query";
 
 export async function GET(request: NextRequest) {
   const supabase = await createClient();
@@ -14,7 +15,14 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "Non autenticata" }, { status: 401 });
   }
 
+  const title = request.nextUrl.searchParams.getAll("title");
   const subject = request.nextUrl.searchParams.getAll("subject");
+
+  const parsedTitle = parseTitleQuery(title);
+
+  if (!parsedTitle.ok) {
+    return NextResponse.json({ error: parsedTitle.error }, { status: 400 });
+  }
 
   const pathsResponse = await supabase.from("paths").select("subject, color");
 
@@ -38,6 +46,7 @@ export async function GET(request: NextRequest) {
   }
 
   const subjectFilter = parsedSubject.subject;
+  const titleFilter = parsedTitle.title;
 
   let query = supabase
     .from("lessons")
@@ -46,6 +55,10 @@ export async function GET(request: NextRequest) {
 
   if (subjectFilter !== null) {
     query = query.eq("subject", subjectFilter);
+  }
+
+  if (titleFilter !== null) {
+    query = query.ilike("title", titleFilter);
   }
 
   const { data: lessons, error } = await query;
