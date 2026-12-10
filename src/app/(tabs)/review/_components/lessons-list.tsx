@@ -2,14 +2,18 @@
 
 import { useEffect, useState } from "react";
 import type { LessonsListItem } from "@/lib/types/lessons-list";
-import { CircleAlert, Repeat } from "lucide-react";
+import { CircleAlert, Repeat, SearchX } from "lucide-react";
 import LessonsListRow from "./lessons-list-row";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 
 export default function LessonsList() {
   const [lessons, setLessons] = useState<LessonsListItem[]>([]);
   const [hasError, setHasError] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+
+  const searchParams = useSearchParams();
+  const title = searchParams.get("title");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -17,7 +21,10 @@ export default function LessonsList() {
 
     const loadLessons = async () => {
       try {
-        const response = await fetch("/api/lessons", { signal });
+        const url = title ? `?title=${encodeURIComponent(title)}` : "";
+        setHasError(false);
+        setIsLoading(true);
+        const response = await fetch(`/api/lessons${url}`, { signal });
         if (!response.ok) {
           setHasError(true);
           return;
@@ -39,7 +46,7 @@ export default function LessonsList() {
     return () => {
       controller.abort();
     };
-  }, []);
+  }, [title]);
 
   if (isLoading)
     return (
@@ -76,7 +83,7 @@ export default function LessonsList() {
       </div>
     );
 
-  if (lessons.length === 0)
+  if (lessons.length === 0 && !title)
     return (
       <div className="flex flex-col items-start gap-2.5 rounded-[20px] bg-white px-5 py-6">
         <Repeat size={28} aria-hidden="true" className="text-muted" />
@@ -90,6 +97,17 @@ export default function LessonsList() {
         >
           Vai alla lezione di oggi
         </Link>
+      </div>
+    );
+
+  if (lessons.length === 0 && title)
+    return (
+      <div className="flex flex-col items-start gap-2.5 rounded-[20px] bg-white px-5 py-6">
+        <SearchX size={28} aria-hidden="true" className="text-muted" />
+        <h2 className="text-xl font-bold">Nessuna lezione con «{title}»</h2>
+        <p className="text-[15px] leading-normal text-muted">
+          Prova con un'altra parola o con una parte del titolo.
+        </p>
       </div>
     );
 

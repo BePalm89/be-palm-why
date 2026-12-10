@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import FilterByTitle from "./_components/filter-by-title";
 import LessonsList from "./_components/lessons-list";
 
 export default function ReviewPage() {
@@ -11,7 +13,11 @@ export default function ReviewPage() {
           Le tue lezioni, dalla più recente
         </p>
       </div>
-      <LessonsList />
+
+      <Suspense>
+        <FilterByTitle />
+        <LessonsList />
+      </Suspense>
     </div>
   );
 }
