@@ -1,6 +1,10 @@
+import { TablesInsert } from "../supabase/database.types";
 import type { NotebookLesson } from "./notebook-schema";
 
-export function toRow(lesson: NotebookLesson, userId: string) {
+export function toRow(
+  lesson: NotebookLesson,
+  userId: string,
+): TablesInsert<"lessons"> {
   return {
     user_id: userId,
     slug: lesson.id,
