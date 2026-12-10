@@ -106,7 +106,7 @@ export default function LessonsList() {
         <SearchX size={28} aria-hidden="true" className="text-muted" />
         <h2 className="text-xl font-bold">Nessuna lezione con «{title}»</h2>
         <p className="text-[15px] leading-normal text-muted">
-          Prova con un'altra parola o con una parte del titolo.
+          Prova con un&apos;altra parola o con una parte del titolo.
         </p>
       </div>
     );

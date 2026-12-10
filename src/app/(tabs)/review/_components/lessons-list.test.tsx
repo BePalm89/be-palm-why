@@ -1,9 +1,10 @@
 // @vitest-environment jsdom
 
 import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { LessonsListItem } from "@/lib/types/lessons-list";
 import LessonsList from "./lessons-list";
+import { ReadonlyURLSearchParams, useSearchParams } from "next/navigation";
 
 afterEach(() => {
   cleanup();
@@ -33,6 +34,16 @@ const LESSONS: LessonsListItem[] = [
 
 const jsonResponse = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status });
+
+vi.mock("next/navigation", () => ({
+  useSearchParams: vi.fn(),
+}));
+
+beforeEach(() => {
+  vi.mocked(useSearchParams).mockReturnValue(
+    new URLSearchParams() as ReadonlyURLSearchParams,
+  );
+});
 
 describe("LessonsList", () => {
   it("shows the loading message while waiting for the response", () => {
@@ -145,5 +156,69 @@ describe("LessonsList", () => {
     expect(await screen.findByText("Newton")).toBeInTheDocument();
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("sends the encoded title to the API", () => {
+    vi.mocked(useSearchParams).mockReturnValue(
+      new URLSearchParams({
+        title: "rock & roll",
+      }) as ReadonlyURLSearchParams,
+    );
+
+    const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(jsonResponse([]));
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<LessonsList />);
+
+    expect(fetchMock.mock.calls[0][0]).toBe(
+      "/api/lessons?title=rock%20%26%20roll",
+    );
+  });
+
+  it("shows the no-results message with the searched title", async () => {
+    vi.mocked(useSearchParams).mockReturnValue(
+      new URLSearchParams({ title: "arte" }) as ReadonlyURLSearchParams,
+    );
+
+    const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(jsonResponse([]));
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<LessonsList />);
+
+    expect(
+      await screen.findByText("Nessuna lezione con «arte»"),
+    ).toBeInTheDocument();
+  });
+
+  it("clears the error when a new search succeeds", async () => {
+    vi.mocked(useSearchParams).mockReturnValue(
+      new URLSearchParams({ title: "arte" }) as ReadonlyURLSearchParams,
+    );
+
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn<typeof fetch>()
+        .mockResolvedValueOnce(new Response(null, { status: 500 }))
+        .mockResolvedValueOnce(jsonResponse([LESSONS[0]])),
+    );
+
+    const { rerender } = render(<LessonsList />);
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Non riesco a caricare le lezioni",
+    );
+
+    vi.mocked(useSearchParams).mockReturnValue(
+      new URLSearchParams({ title: "Newton" }) as ReadonlyURLSearchParams,
+    );
+
+    rerender(<LessonsList />);
+
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+
+    expect(
+      await screen.findByRole("link", { name: /^Newton/ }),
+    ).toBeInTheDocument();
   });
 });

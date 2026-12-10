@@ -88,7 +88,7 @@ describe("GET /api/lessons", () => {
   });
 
   it("returns 400 and error materia non valida when the query params is arte", async () => {
-    const { eq } = mockSupabase();
+    mockSupabase();
     const response = await GET(request("?subject=arte"));
 
     expect(response.status).toBe(400);
@@ -114,7 +114,7 @@ describe("GET /api/lessons", () => {
   });
 
   it("returns 400 and error 'Specifica solo un titolo when the title params is an array", async () => {
-    const { ilike } = mockSupabase();
+    mockSupabase();
     const response = await GET(request("?title=roma&title=romani"));
 
     expect(response.status).toBe(400);
