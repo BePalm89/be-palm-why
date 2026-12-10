@@ -215,10 +215,10 @@ describe("LessonsList", () => {
 
     rerender(<LessonsList />);
 
-    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-
     expect(
       await screen.findByRole("link", { name: /^Newton/ }),
     ).toBeInTheDocument();
+
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 });
