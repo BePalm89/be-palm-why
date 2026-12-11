@@ -1,8 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { z } from "zod";
-import { toRow } from "@/lib/notebook/to-row";
 import { notebookExportSchema } from "@/lib/notebook/notebook-schema";
-import { supabaseAdmin } from "@/lib/supabase/supabase-admin";
+import { saveLessons } from "@/lib/notebook/save-lessons";
 
 async function main() {
   const filePath = process.argv[2];
@@ -15,7 +14,6 @@ async function main() {
     throw new Error("Manca IMPORT_USER_ID in .env.local");
   }
 
-  // 1. Leggi e valida
   const raw = JSON.parse(await readFile(filePath, "utf-8"));
   const parsed = notebookExportSchema.safeParse(raw);
 
@@ -25,19 +23,14 @@ async function main() {
     process.exit(1);
   }
 
-  // 2. Trasforma
-  const rows = parsed.data.lezioni.map((lesson) => toRow(lesson, userId));
+  const saveLessonsResult = await saveLessons(parsed.data.lezioni, userId);
 
-  // 3. Inserisci o aggiorna
-  const { data, error } = await supabaseAdmin
-    .from("lessons")
-    .upsert(rows, { onConflict: "user_id,slug" })
-    .select("slug, title");
+  if (!saveLessonsResult.ok) throw saveLessonsResult.error;
 
-  if (error) throw error;
+  const { lessons } = saveLessonsResult;
 
-  console.log(`Importate ${data.length} lezioni:`);
-  for (const row of data) {
+  console.log(`Importate ${lessons.length} lezioni:`);
+  for (const row of lessons) {
     console.log(`  ✓ ${row.slug} — ${row.title}`);
   }
 }
