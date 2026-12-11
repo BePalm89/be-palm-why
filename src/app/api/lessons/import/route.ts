@@ -1,6 +1,5 @@
 import { notebookExportSchema } from "@/lib/notebook/notebook-schema";
-import { toRow } from "@/lib/notebook/to-row";
-import { supabaseAdmin } from "@/lib/supabase/supabase-admin";
+import { saveLessons } from "@/lib/notebook/save-lessons";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -49,20 +48,17 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const rows = parsed.data.lezioni.map((lesson) => toRow(lesson, userId));
+  const saveLessonsResult = await saveLessons(parsed.data.lezioni, userId);
 
-  const { data, error } = await supabaseAdmin
-    .from("lessons")
-    .upsert(rows, { onConflict: "user_id,slug" })
-    .select("slug, title");
-
-  if (error) {
-    console.error(error);
+  if (!saveLessonsResult.ok) {
+    console.error(saveLessonsResult.error);
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 },
     );
   }
 
-  return NextResponse.json({ imported: data.length, lessons: data });
+  const { lessons } = saveLessonsResult;
+
+  return NextResponse.json({ imported: lessons.length, lessons });
 }
