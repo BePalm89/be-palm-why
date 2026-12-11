@@ -38,7 +38,7 @@ export async function saveLessons(
 
   const { error: cardError } = await supabaseAdmin
     .from("cards")
-    .upsert(cards, { onConflict: "lesson_id,question" });
+    .upsert(cards, { onConflict: "lesson_id,kind,question" });
 
   if (cardError) return { ok: false, error: cardError };
 
