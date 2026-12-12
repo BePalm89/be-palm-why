@@ -2,6 +2,8 @@ import { createClient } from "@/lib/supabase/server";
 import { isValidLessonId } from "@/lib/utils/lesson-id";
 import { notFound } from "next/navigation";
 import LessonContent, { type LessonContentProps } from "./lesson-content";
+import { Suspense } from "react";
+import PracticeSection from "./practice-section";
 
 type LessonRow = NonNullable<Awaited<ReturnType<typeof getLesson>>["data"]>;
 
@@ -23,7 +25,16 @@ export default async function Lesson({ params }: LessonProps) {
 
   const lesson = mapLesson(data);
 
-  return <LessonContent {...lesson} />;
+  return (
+    <LessonContent
+      {...lesson}
+      practice={
+        <Suspense fallback={null}>
+          <PracticeSection id={data.id} />
+        </Suspense>
+      }
+    />
+  );
 }
 
 const getLesson = async (id: string) => {

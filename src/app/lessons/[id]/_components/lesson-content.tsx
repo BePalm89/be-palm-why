@@ -3,6 +3,8 @@ import LabeledBox from "./labeled-box";
 import Markdown from "react-markdown";
 import LessonDoneButton from "./lesson-done-button";
 import { Check } from "lucide-react";
+import PracticeSection from "./practice-section";
+import { ReactNode } from "react";
 
 export type LessonContentProps = {
   id: string;
@@ -13,6 +15,7 @@ export type LessonContentProps = {
   body: string;
   kidVersion: string | null;
   isDone: boolean;
+  practice?: ReactNode;
 };
 
 export default function LessonContent({
@@ -24,6 +27,7 @@ export default function LessonContent({
   body,
   kidVersion,
   isDone,
+  practice,
 }: LessonContentProps) {
   const label = badgeLabel(subject, step);
 
@@ -67,7 +71,9 @@ export default function LessonContent({
             <p className="text-[16px] leading-[1.45]">{kidVersion}</p>
           </LabeledBox>
         )}
+        {practice}
       </article>
+
       <footer className="border-line border-t px-5 pt-3.5 pb-7.5">
         <LessonDoneButton lessonId={id} isDone={isDone} />
       </footer>
