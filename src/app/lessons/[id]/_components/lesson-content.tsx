@@ -3,7 +3,6 @@ import LabeledBox from "./labeled-box";
 import Markdown from "react-markdown";
 import LessonDoneButton from "./lesson-done-button";
 import { Check } from "lucide-react";
-import PracticeSection from "./practice-section";
 import { ReactNode } from "react";
 
 export type LessonContentProps = {
