@@ -1,0 +1,12 @@
+import { Suspense } from "react";
+import QuestionsContainer from "./_components/questions-container";
+
+export default function QuestionsPage({
+  params,
+}: PageProps<"/lessons/[id]/questions">) {
+  return (
+    <Suspense fallback={<p>....Caricando</p>}>
+      <QuestionsContainer params={params} />
+    </Suspense>
+  );
+}
