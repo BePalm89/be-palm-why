@@ -48,6 +48,7 @@ export type Database = {
           id: string
           kind: string
           lesson_id: string
+          position: number | null
           question: string
           user_id: string
         }
@@ -60,6 +61,7 @@ export type Database = {
           id?: string
           kind: string
           lesson_id: string
+          position?: number | null
           question: string
           user_id?: string
         }
@@ -71,6 +73,7 @@ export type Database = {
           id?: string
           kind?: string
           lesson_id?: string
+          position?: number | null
           question?: string
           user_id?: string
         }
