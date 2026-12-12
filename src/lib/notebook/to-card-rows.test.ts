@@ -47,6 +47,7 @@ describe("toCardRows", () => {
         kind: "review",
         question: "D1?",
         answer: "R1",
+        position: 1,
       },
       {
         user_id: USER_ID,
@@ -54,6 +55,7 @@ describe("toCardRows", () => {
         kind: "review",
         question: "D2?",
         answer: "R2",
+        position: 2,
       },
       {
         user_id: USER_ID,
@@ -61,6 +63,7 @@ describe("toCardRows", () => {
         kind: "flashcard",
         question: "Fronte",
         answer: "Retro",
+        position: 1,
       },
     ]);
   });
