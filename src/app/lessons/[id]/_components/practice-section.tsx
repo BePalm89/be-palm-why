@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import PracticeSectionContent from "./practice-section-content";
 
 export type PracticeSectionProps = {
   id: string;
@@ -7,18 +8,29 @@ export type PracticeSectionProps = {
 export default async function PracticeSection({ id }: PracticeSectionProps) {
   const { count, error } = await getCardsNumber(id);
 
-  console.log(count);
+  if (error) {
+    console.error(`Failed to count questions for lesson ${id}`, error);
+    return null;
+  }
+
+  if (count === null) {
+    console.error(`Question count is null for lesson ${id}`);
+    return null;
+  }
+
+  if (count === 0) return null;
 
   return (
-    <div>
-      <h2 className="font-heading text-[28px] leading-[1.15] font-bold">
+    <section className="flex flex-col gap-3 pt-2">
+      <h2 className="font-heading text-[22px] leading-[1.2] font-bold">
         Mettiti alla prova
       </h2>
-      <p className="text-[15px] text-muted">
+      <p className="text-[15px] leading-[1.45] text-muted">
         Rispondere e spiegare con parole tue è quello che ti fa ricordare la
         lezione.
       </p>
-    </div>
+      <PracticeSectionContent count={count} id={id} />
+    </section>
   );
 }
 
@@ -30,8 +42,6 @@ const getCardsNumber = async (id: string) => {
     .select("*", { count: "exact", head: true })
     .eq("lesson_id", id)
     .eq("kind", "review");
-
-  console.log(response);
 
   return response;
 };
