@@ -1,31 +1,65 @@
 import { createClient } from "@/lib/supabase/server";
 import QuestionsHeader from "./questions-header";
+import { parseQuestionNumber } from "@/lib/utils/parse-question-number";
+import { isValidLessonId } from "@/lib/utils/lesson-id";
+import { notFound } from "next/navigation";
 
 type QuestionsContainerProps = {
   params: Promise<{
     id: string;
   }>;
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
 
 export default async function QuestionsContainer({
   params,
+  searchParams,
 }: QuestionsContainerProps) {
   const { id } = await params;
 
-  const { data, error } = await getQuestions(id);
+  if (!isValidLessonId(id)) notFound();
 
-  console.log(data);
+  const { n } = await searchParams;
 
-  if (error) throw error;
+  const questionNumber = parseQuestionNumber(n);
 
-  if (!data) return null; // to check
+  if (questionNumber === null) notFound();
 
-  if (data?.length === 0) return null; // to check
+  const [lessonResponse, questionsResponse] = await Promise.all([
+    getLesson(id),
+    getQuestions(id),
+  ]);
+
+  if (lessonResponse.error) throw lessonResponse.error;
+  if (questionsResponse.error) throw questionsResponse.error;
+
+  if (!lessonResponse.data) notFound();
+
+  if (questionsResponse.data.length === 0) notFound();
+
+  if (questionNumber > questionsResponse.data.length) notFound();
+
+  const { data: pathData, error: pathError } = await getColorPath(
+    lessonResponse.data.subject,
+  );
+
+  if (pathError) {
+    console.error(
+      `Failed to load path color for subject ${lessonResponse.data.subject}`,
+      pathError,
+    );
+  }
+
+  const color = pathData?.color ?? "var(--color-ink)";
 
   return (
     <div className="flex-1 bg-white">
       <div className="mx-auto flex w-full max-w-md flex-col">
-        <QuestionsHeader id={id} count={data.length} />
+        <QuestionsHeader
+          id={id}
+          totalNumberQuestion={questionsResponse.data.length}
+          currentQuestion={questionNumber}
+        />
         <main></main>
       </div>
     </div>
@@ -37,9 +71,34 @@ const getQuestions = async (id: string) => {
 
   const response = await supabase
     .from("cards")
-    .select("*")
+    .select("question, answer")
     .eq("lesson_id", id)
-    .eq("kind", "review");
+    .eq("kind", "review")
+    .order("position");
+
+  return response;
+};
+
+const getLesson = async (id: string) => {
+  const supabase = await createClient();
+
+  const response = await supabase
+    .from("lessons")
+    .select("title, subject")
+    .eq("id", id)
+    .maybeSingle();
+
+  return response;
+};
+
+const getColorPath = async (subject: string) => {
+  const supabase = await createClient();
+
+  const response = await supabase
+    .from("paths")
+    .select("color")
+    .eq("subject", subject)
+    .maybeSingle();
 
   return response;
 };
