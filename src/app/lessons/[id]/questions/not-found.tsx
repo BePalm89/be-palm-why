@@ -1,4 +1,4 @@
-import BackToLessonsLink from "./_components/back-to-lesson-link";
+import BackToLessonLink from "./_components/back-to-lesson-link";
 
 export default function NotFound() {
   return (
@@ -7,9 +7,9 @@ export default function NotFound() {
         Domanda non trovata
       </h1>
       <p className="text-[17px] leading-[1.55] text-muted">
-        Il link potrebbe essere sbagliato, oppure questa lezioni non ha domande
+        Il link potrebbe essere sbagliato, oppure questa lezione non ha domande.
       </p>
-      <BackToLessonsLink />
+      <BackToLessonLink />
     </main>
   );
 }

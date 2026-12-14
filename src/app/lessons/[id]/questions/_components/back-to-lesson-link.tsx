@@ -3,10 +3,9 @@
 import { useParams } from "next/navigation";
 import Link from "next/link";
 
-export default function BackToLessonsLink() {
+export default function BackToLessonLink() {
   const { id } = useParams<{ id: string }>();
 
-  console.log(id);
   return (
     <Link
       href={`/lessons/${id}`}
