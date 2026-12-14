@@ -3,6 +3,7 @@ import QuestionsHeader from "./questions-header";
 import { parseQuestionNumber } from "@/lib/utils/parse-question-number";
 import { isValidLessonId } from "@/lib/utils/lesson-id";
 import { notFound } from "next/navigation";
+import QuestionsContent from "./questions-content";
 
 type QuestionsContainerProps = {
   params: Promise<{
@@ -53,14 +54,20 @@ export default async function QuestionsContainer({
   const color = pathData?.color ?? "var(--color-ink)";
 
   return (
-    <div className="flex-1 bg-white">
+    <div className="flex-1 bg-paper">
       <div className="mx-auto flex w-full max-w-md flex-col">
         <QuestionsHeader
           id={id}
           totalNumberQuestion={questionsResponse.data.length}
           currentQuestion={questionNumber}
         />
-        <main></main>
+        <main className="flex flex-col gap-3.5 px-5 pt-5 pb-3">
+          <QuestionsContent
+            color={color}
+            title={lessonResponse.data.title}
+            question={questionsResponse.data[questionNumber - 1].question}
+          />
+        </main>
       </div>
     </div>
   );
