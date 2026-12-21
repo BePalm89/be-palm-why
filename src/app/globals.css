@@ -17,6 +17,8 @@
   --color-done-bg: #e3f1e6;
   --color-done-text: #1f6b3a;
   --color-pending: #9aa3ae;
+  --color-progress-done: #1b6a43;
+  --color-progress-todo: #d9ddd3;
 }
 
 body {

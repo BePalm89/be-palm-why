@@ -4,6 +4,7 @@ import { parseQuestionNumber } from "@/lib/utils/parse-question-number";
 import { isValidLessonId } from "@/lib/utils/lesson-id";
 import { notFound } from "next/navigation";
 import QuestionsContent from "./questions-content";
+import QuestionsProgress from "./questions-progress";
 
 type QuestionsContainerProps = {
   params: Promise<{
@@ -61,6 +62,11 @@ export default async function QuestionsContainer({
           totalNumberQuestion={questionsResponse.data.length}
           currentQuestion={questionNumber}
         />
+        <QuestionsProgress
+          total={questionsResponse.data.length}
+          current={questionNumber}
+        />
+
         <main className="flex flex-col gap-3.5 px-5 pt-5 pb-3">
           <QuestionsContent
             color={color}
