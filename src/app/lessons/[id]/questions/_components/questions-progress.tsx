@@ -4,17 +4,18 @@ export type QuestionProgressProps = {
   total: number;
   current: number;
 };
+
+const STATUS_CLASS: Record<StepStatus, string> = {
+  done: "bg-progress-done",
+  current: "bg-ink",
+  todo: "bg-progress-todo",
+};
+
 export default function QuestionsProgress({
   total,
   current,
 }: QuestionProgressProps) {
   const questions = Array.from({ length: total });
-
-  const STATUS_CLASS: Record<StepStatus, string> = {
-    done: "bg-progress-done",
-    current: "bg-ink",
-    todo: "bg-progress-todo",
-  };
 
   return (
     <div className="flex gap-1.5 px-5" aria-hidden="true">
