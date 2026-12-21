@@ -25,6 +25,7 @@ export default function QuestionsProgress({
           <div
             key={index}
             className={`h-1.5 flex-1 rounded-full ${STATUS_CLASS[status]}`}
+            data-status={status}
           />
         );
       })}
