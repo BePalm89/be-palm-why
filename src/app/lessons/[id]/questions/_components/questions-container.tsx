@@ -5,6 +5,7 @@ import { isValidLessonId } from "@/lib/utils/lesson-id";
 import { notFound } from "next/navigation";
 import QuestionsContent from "./questions-content";
 import QuestionsProgress from "./questions-progress";
+import AnswerField from "./answer-field";
 
 type QuestionsContainerProps = {
   params: Promise<{
@@ -73,6 +74,7 @@ export default async function QuestionsContainer({
             title={lessonResponse.data.title}
             question={questionsResponse.data[questionNumber - 1].question}
           />
+          <AnswerField />
         </main>
       </div>
     </div>

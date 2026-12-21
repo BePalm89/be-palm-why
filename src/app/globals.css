@@ -19,6 +19,7 @@
   --color-pending: #9aa3ae;
   --color-progress-done: #1b6a43;
   --color-progress-todo: #d9ddd3;
+  --color-field-border: #d9ddd3;
 }
 
 body {
