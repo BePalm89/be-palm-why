@@ -8,6 +8,7 @@ import QuestionsProgress from "./questions-progress";
 import AnswerField from "./answer-field";
 import LessonAnswer from "./lesson-answer";
 import NextQuestion from "./next-question";
+import { nextQuestionLink } from "../_utils/next-question-link";
 
 type QuestionsContainerProps = {
   params: Promise<{
@@ -57,6 +58,12 @@ export default async function QuestionsContainer({
 
   const color = pathData?.color ?? "var(--color-ink)";
 
+  const questionLink = nextQuestionLink(
+    id,
+    questionNumber,
+    questionsResponse.data.length,
+  );
+
   return (
     <div className="flex-1 bg-paper">
       <div className="mx-auto flex w-full max-w-md flex-col">
@@ -76,11 +83,15 @@ export default async function QuestionsContainer({
             title={lessonResponse.data.title}
             question={questionsResponse.data[questionNumber - 1].question}
           />
-          <AnswerField />
-          <LessonAnswer
-            answer={questionsResponse.data[questionNumber - 1].answer}
-          />
-          <NextQuestion />
+
+          <div key={questionNumber} className="flex flex-col gap-3.5">
+            <AnswerField />
+            <LessonAnswer
+              answer={questionsResponse.data[questionNumber - 1].answer}
+            />
+          </div>
+
+          <NextQuestion href={questionLink.href} label={questionLink.label} />
         </main>
       </div>
     </div>
