@@ -11,7 +11,7 @@ const baseProps: LessonAnswerProps = {
 afterEach(cleanup);
 
 describe("LessonAnswer", () => {
-  it("render 'mostra la risposta' button when first loading the component, after click it shows the box with the answer that has focus", async () => {
+  it("renders 'mostra la risposta' button when first loading the component, after click it shows the box with the answer that has focus", async () => {
     render(<LessonAnswer {...baseProps} />);
 
     const answerSectionBefore = screen.queryByRole("region", {
