@@ -25,16 +25,20 @@ export default function LessonAnswer({ answer }: LessonAnswerProps) {
           Mostra la risposta
         </button>
       ) : (
-        <div
+        <section
           ref={answerBoxRef}
           tabIndex={-1}
+          aria-labelledby="lesson-answer-title"
           className="flex flex-col gap-1.5 rounded-2xl border-2 border-answer bg-white px-4 py-3.5"
         >
-          <h2 className="text-[13px] font-bold tracking-[0.06em] text-answer uppercase">
+          <h2
+            className="text-[13px] font-bold tracking-[0.06em] text-answer uppercase"
+            id="lesson-answer-title"
+          >
             La risposta della lezione
           </h2>
           <p className="text-[16px] leading-[1.45]">{answer}</p>
-        </div>
+        </section>
       )}
     </div>
   );
