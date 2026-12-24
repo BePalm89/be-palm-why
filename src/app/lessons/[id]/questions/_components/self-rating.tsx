@@ -24,7 +24,7 @@ const OPTIONS = [
 
 export default function SelfRating() {
   return (
-    <fieldset className="mt-3.5">
+    <fieldset>
       <legend className="mb-2 text-[14px] font-bold text-muted">
         Com&apos;è andata?
       </legend>

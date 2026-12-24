@@ -18,11 +18,16 @@ describe("LessonAnswer", () => {
       name: "La risposta della lezione",
     });
 
+    const selfRatingBefore = screen.queryByRole("group", {
+      name: "Com'è andata?",
+    });
+
     expect(
       screen.getByRole("button", { name: "Mostra la risposta" }),
     ).toBeInTheDocument();
 
     expect(answerSectionBefore).not.toBeInTheDocument();
+    expect(selfRatingBefore).not.toBeInTheDocument();
 
     await userEvent.click(screen.getByRole("button"));
 
@@ -38,6 +43,11 @@ describe("LessonAnswer", () => {
       name: "La risposta della lezione",
     });
 
+    const selfRatingAfter = screen.getByRole("group", {
+      name: "Com'è andata?",
+    });
+
     expect(answerSectionAfter).toHaveFocus();
+    expect(selfRatingAfter).toBeInTheDocument();
   });
 });
