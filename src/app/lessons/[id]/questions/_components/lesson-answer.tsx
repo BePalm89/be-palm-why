@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 export type LessonAnswerProps = {
   answer: string;
@@ -9,6 +9,7 @@ export type LessonAnswerProps = {
 export default function LessonAnswer({ answer }: LessonAnswerProps) {
   const [showAnswer, setShowAnswer] = useState<boolean>(false);
   const answerBoxRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
 
   useEffect(() => {
     if (showAnswer) answerBoxRef.current?.focus();
@@ -28,12 +29,12 @@ export default function LessonAnswer({ answer }: LessonAnswerProps) {
         <section
           ref={answerBoxRef}
           tabIndex={-1}
-          aria-labelledby="lesson-answer-title"
+          aria-labelledby={titleId}
           className="flex flex-col gap-1.5 rounded-2xl border-2 border-answer bg-white px-4 py-3.5"
         >
           <h2
             className="text-[13px] font-bold tracking-[0.06em] text-answer uppercase"
-            id="lesson-answer-title"
+            id={titleId}
           >
             La risposta della lezione
           </h2>

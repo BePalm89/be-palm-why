@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, it, expect, afterEach } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
-import NextQuestion, { NextQuestionProps } from "./next-question";
+import NextQuestion, { type NextQuestionProps } from "./next-question";
 
 const baseProps: NextQuestionProps = {
   href: "/lessons/abc/questions",
