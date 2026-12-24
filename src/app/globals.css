@@ -21,6 +21,12 @@
   --color-progress-todo: #d9ddd3;
   --color-field-border: #d9ddd3;
   --color-answer: #1b6a43;
+  --color-rating-no: #c2410c; /* bordo «Non lo sapevo» (il tuo accento) */
+  --color-rating-no-bg: #fdf1e9;
+  --color-rating-almost: #b7791f; /* bordo «Quasi» (ambra) */
+  --color-rating-almost-bg: #f7efd2;
+  --color-rating-yes: #1b6a43; /* bordo «Lo sapevo» (= answer) */
+  --color-rating-yes-bg: #ddf0e6;
 }
 
 body {
