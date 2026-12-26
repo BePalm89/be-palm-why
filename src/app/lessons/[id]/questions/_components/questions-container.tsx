@@ -68,7 +68,6 @@ export default async function QuestionsContainer({
     <div className="flex-1 bg-paper">
       <div className="mx-auto flex w-full max-w-md flex-col">
         <QuestionsHeader
-          id={id}
           totalNumberQuestion={questionsResponse.data.length}
           currentQuestion={questionNumber}
         />
